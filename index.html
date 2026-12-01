@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าแรก | เที่ยวบ้านเรา</title>
+    <link rel="stylesheet" href="style.css">
+
+<style>
+/* ส่วนค้นหาอำเภอ: เพิ่มเฉพาะหน้านี้ ไม่ทับ CSS เดิม */
+.district-finder{margin:42px auto 20px;padding:42px 22px;background:linear-gradient(135deg,#edf6ff,#f8fbff);border:1px solid #dceafa;border-radius:22px;max-width:1120px;box-sizing:border-box}
+.district-finder-inner{max-width:760px;margin:auto;text-align:center}
+.district-kicker{display:inline-block;color:#397db6;background:#dceeff;border-radius:30px;padding:7px 15px;font-size:11px;font-weight:700;letter-spacing:1.4px}
+.district-finder h2{color:#174d78;margin:14px 0 8px;font-size:clamp(23px,4vw,32px)}
+.district-lead{color:#627b91;margin:0 0 22px;line-height:1.8}
+.district-search-wrap{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #c9deef;border-radius:50px;padding:7px 12px 7px 18px;box-shadow:0 8px 22px rgba(32,91,139,.09)}
+.district-search-symbol{font-size:28px;line-height:1;color:#438bc5}
+.district-search-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:12px 2px;font-size:15px;color:#234b6b}
+.district-search-wrap button{border:0;border-radius:30px;background:#eaf4fc;color:#286b9f;padding:9px 15px;cursor:pointer}
+.district-search-results{display:none;text-align:left;margin:12px auto 0;background:#fff;border:1px solid #dceafa;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(32,91,139,.10)}
+.district-result-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;color:#245b85;text-decoration:none;border-bottom:1px solid #edf3f8;transition:.2s}
+.district-result-link:last-child{border-bottom:0}.district-result-link:hover{background:#f0f7fd}
+.district-result-link strong{display:block;font-size:15px}.district-result-link small{display:block;color:#8094a6;margin-top:3px}.district-result-arrow{font-size:20px;color:#438bc5}
+.district-no-result{padding:17px;color:#8b6470;text-align:center}
+.district-search-hint{font-size:12px;color:#8296a8;margin:14px 0 0}
+@media(max-width:600px){.district-finder{padding:30px 14px;margin:30px 8px}.district-search-wrap{padding-left:13px}.district-search-wrap input{font-size:13px}}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <p class="site-name">
+            เที่ยวบ้านเรา | จังหวัดประจวบคีรีขันธ์
+        </p>
+
+        <nav aria-label="เมนูหลัก">
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="places.html">ที่เที่ยว</a></li>
+                <li><a href="food.html">อาหาร</a></li>
+                <li><a href="plan.html">วางแผนเที่ยว</a></li>
+                <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+                <li><a href="login.html">เข้าสู่ระบบ</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- ระบบค้นหาอำเภอ (เพิ่มจากโค้ดเดิม) -->
+    <section class="district-finder" id="district-finder">
+        <div class="district-finder-inner">
+            <span class="district-kicker">DISCOVER PRACHUAP KHIRI KHAN</span>
+            <h2>อยากเที่ยวอำเภอไหนดี?</h2>
+            <p class="district-lead">พิมพ์ชื่ออำเภอ แล้วกดเลือกเพื่อดูสถานที่ท่องเที่ยวพร้อมภาพถ่ายจริง</p>
+            <div class="district-search-wrap">
+                <span class="district-search-symbol" aria-hidden="true">⌕</span>
+                <input type="search" id="districtSearchInput" placeholder="ลองค้นหา เช่น หัวหิน, ปราณบุรี, กุยบุรี..." autocomplete="off" aria-label="ค้นหาอำเภอ">
+                <button type="button" id="districtSearchClear" aria-label="ล้างคำค้นหา">ล้าง</button>
+            </div>
+            <div id="districtSearchResults" class="district-search-results" aria-live="polite"></div>
+            <p class="district-search-hint">ค้นหาได้ครบทั้ง 8 อำเภอของจังหวัดประจวบคีรีขันธ์</p>
+        </div>
+    </section>
+
+
+    <h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+
+    <p class="page-subtitle">
+        แนะนำสถานที่ท่องเที่ยวและเส้นทางท่องเที่ยว
+        ในจังหวัดประจวบคีรีขันธ์
+    </p>
+
+    <!-- ภาพสไลด์หน้าแรก -->
+    <section class="hero">
+
+        <div class="slideshow">
+
+            <img class="slide-image"
+                 src="images/sapanpla.jpg"
+                 alt="สะพานปลา">
+
+            <img class="slide-image"
+                 src="images/klm.jpg"
+                 alt="สถานที่ท่องเที่ยว">
+
+            <img class="slide-image"
+                 src="images/kaow.jpg"
+                 alt="เขาช่องกระจก">
+
+            <img class="slide-image"
+                 src="images/aomanow.jpg"
+                 alt="อ่าวมะนาว">
+
+        </div>
+
+        <div class="slide-dots">
+            <button class="dot active"></button>
+            <button class="dot"></button>
+            <button class="dot"></button>
+            <button class="dot"></button>
+        </div>
+
+    </section>
+
+    <!-- แนะนำเว็บไซต์ -->
+    <section class="intro">
+
+        <h2>เที่ยวประจวบคีรีขันธ์ในหนึ่งวัน</h2>
+
+        <p>
+            ชวนเดินตลาด ชิมอาหารพื้นถิ่น
+            และเที่ยวชมสถานที่สำคัญของจังหวัด
+            ประจวบคีรีขันธ์
+            พร้อมแนะนำเส้นทางท่องเที่ยว
+            เพื่อให้ทุกคนสามารถวางแผนการเดินทาง
+            ได้อย่างสะดวกและสนุกสนาน
+        </p>
+
+        <a class="button" href="places.html">
+            ดูแหล่งท่องเที่ยว
+        </a>
+
+    </section>
+
+
+
+
+
+</main>
+
+<!-- ข้อมูลผู้จัดทำ -->
+<footer>
+
+    <p>เว็บไซต์จัดทำเพื่อการศึกษา</p>
+
+    <p>
+        ผู้จัดทำ: นภัสสร งิ้วงาม
+    </p>
+
+    <p>
+       ระดับชั้น ปวช.3 สาขาเทคโนโลยีธุรกิจดิจิทัล
+    </p>
+
+    <p>
+        เว็บไซต์แนะนำการท่องเที่ยวจังหวัดประจวบคีรีขันธ์
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+// ค้นหาอำเภอและเปิดหน้ารายละเอียดอำเภอ โดยใช้หน้า district.html หน้าเดียว
+(function(){
+    const districts = [
+        {id:'hua-hin',name:'อำเภอหัวหิน',hint:'ชายหาดหัวหิน · เขาเต่า · สถานีรถไฟหัวหิน'},
+        {id:'pran-buri',name:'อำเภอปราณบุรี',hint:'วนอุทยานปราณบุรี · หาดเขากะโหลก · ปากน้ำปราณ'},
+        {id:'sam-roi-yot',name:'อำเภอสามร้อยยอด',hint:'ถ้ำพระยานคร · อุทยานแห่งชาติเขาสามร้อยยอด · เกาะนมสาว'},
+        {id:'kui-buri',name:'อำเภอกุยบุรี',hint:'อุทยานแห่งชาติกุยบุรี · คลองเขาแดง · จุดชมวิวเขาแดง'},
+        {id:'mueang',name:'อำเภอเมืองประจวบคีรีขันธ์',hint:'เขาช่องกระจก · ศาลหลักเมือง · อ่าวมะนาว'},
+        {id:'thap-sakae',name:'อำเภอทับสะแก',hint:'น้ำตกห้วยยาง · บ้านทุ่งประดู่ · เกาะจาน'},
+        {id:'bang-saphan',name:'อำเภอบางสะพาน',hint:'อ่าวบ่อทองหลาง · บ้านกรูด · พระมหาธาตุเจดีย์ภักดีประกาศ'},
+        {id:'bang-saphan-noi',name:'อำเภอบางสะพานน้อย',hint:'เกาะทะลุ · ผาฝั่งแดง · เขาโพธิ์'}
+    ];
+    const input=document.getElementById('districtSearchInput');
+    const results=document.getElementById('districtSearchResults');
+    const clear=document.getElementById('districtSearchClear');
+    if(!input||!results||!clear)return;
+    function showResults(){
+        const q=input.value.trim().toLocaleLowerCase('th');
+        results.innerHTML='';
+        if(!q){results.style.display='none';return;}
+        const matches=districts.filter(d=>d.name.toLocaleLowerCase('th').includes(q)||d.name.replace('อำเภอ','').toLocaleLowerCase('th').includes(q));
+        results.style.display='block';
+        if(!matches.length){results.innerHTML='<div class="district-no-result">ไม่พบอำเภอที่ค้นหา ลองพิมพ์ชื่ออำเภออีกครั้ง</div>';return;}
+        matches.forEach(d=>{
+            const a=document.createElement('a');
+            a.className='district-result-link';
+            a.href='district.html?area='+encodeURIComponent(d.id);
+            a.innerHTML='<span><strong>'+d.name+'</strong><small>'+d.hint+'</small></span><span class="district-result-arrow">›</span>';
+            results.appendChild(a);
+        });
+    }
+    input.addEventListener('input',showResults);
+    clear.addEventListener('click',()=>{input.value='';showResults();input.focus();});
+    document.addEventListener('click',e=>{if(!e.target.closest('.district-finder-inner'))results.style.display='none';});
+    input.addEventListener('focus',showResults);
+})();
+</script>
+
+
+</body>
+</html>
